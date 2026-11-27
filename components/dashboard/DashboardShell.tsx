@@ -77,7 +77,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   if (loading || !user || !verification || subscriptionStatus === undefined) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-cream text-ink-soft">
+      <div className="theme-wow flex min-h-screen items-center justify-center bg-cream text-ink-soft">
         Loading…
       </div>
     );
@@ -95,7 +95,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <Link
         href={href}
         className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-          active ? "bg-accent-soft/40 text-accent" : "text-ink-soft hover:bg-cream-secondary hover:text-ink"
+          active ? "bg-accent-soft font-semibold text-accent" : "text-ink-soft hover:bg-cream-secondary hover:text-ink"
         }`}
       >
         <Icon size={17} />
@@ -105,7 +105,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-cream">
+    <div className="theme-wow flex h-screen overflow-hidden bg-cream text-ink">
       <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-line bg-surface-2">
         <div className="flex h-16 shrink-0 items-center px-5">
           <Link href="/dashboard">

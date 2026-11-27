@@ -83,7 +83,7 @@ export default function BillingPage() {
         order_id: order.orderId,
         name: "Marteller",
         description: "Credits top-up",
-        theme: { color: "#d96a36" },
+        theme: { color: "#487fff" },
         handler: async (response) => {
           try {
             await verifyTopupPayment(

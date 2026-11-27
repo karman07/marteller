@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-cream text-ink">
+      <body className="theme-wow min-h-full flex flex-col bg-cream text-ink">
         <AuthProvider>
           <PageViewTracker />
           {children}

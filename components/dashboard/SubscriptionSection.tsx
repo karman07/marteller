@@ -119,7 +119,7 @@ export function SubscriptionSection({
           email: user?.email ?? undefined,
           contact: user?.phoneNumber ?? undefined,
         },
-        theme: { color: "#d96a36" },
+        theme: { color: "#487fff" },
         handler: () => {
           pollForConfirmation();
         },

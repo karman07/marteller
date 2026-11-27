@@ -238,6 +238,11 @@ details[open] .faq-chevron { transform: rotate(180deg); }
   --ch-sms: #8b5cf6;
   --ch-email: #ff7a1a;
 
+  /* Chart / channel series — matches marketing channel colours */
+  --series-whatsapp: #22c55e;
+  --series-email: #ff7a1a;
+  --series-sms: #8b5cf6;
+
   --btn-radius: 10px;
   --btn-bg: #487fff;
   --btn-fg: #ffffff;
@@ -274,6 +279,10 @@ details[open] .faq-chevron { transform: rotate(180deg); }
   --ch-whatsapp: #34d27b;
   --ch-sms: #a78bfa;
   --ch-email: #ff9440;
+
+  --series-whatsapp: #34d27b;
+  --series-email: #ff9440;
+  --series-sms: #a78bfa;
 
   --btn-bg: #5b8cff;
   --btn-bg-hover: #7ba1ff;
