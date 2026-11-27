@@ -11,7 +11,7 @@ import { FaqList } from "@/components/site/FaqList";
 import { CtaBand } from "@/components/site/CtaBand";
 import { CtaButtons } from "@/components/site/CtaButtons";
 import { PlanCards } from "@/components/site/PlanCards";
-import { HomeHeroVisual } from "@/components/site/HomeHeroVisual";
+import { ImageSlot } from "@/components/site/ImageSlot";
 import { channelTheme, type ChannelKey } from "@/components/site/channelTheme";
 import { home, pricingPage, ROUTES } from "@/lib/siteContent";
 
@@ -28,7 +28,7 @@ export default function Home() {
         eyebrow={home.eyebrow}
         title={home.h1}
         actions={<CtaButtons />}
-        visual={<HomeHeroVisual />}
+        visual={<ImageSlot id="home-hero" />}
       >
         <p>{home.intro}</p>
       </PageHero>
@@ -36,12 +36,15 @@ export default function Home() {
       {/* Sending is just the beginning */}
       <Section tone="soft">
         <SectionHeading title={home.beginning.title} />
-        <div className="mt-6 grid max-w-5xl gap-6 text-lg leading-relaxed text-ink-soft md:grid-cols-2">
-          {home.beginning.paragraphs.map((p) => (
-            <Reveal key={p}>
-              <p>{p}</p>
-            </Reveal>
-          ))}
+        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
+          <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
+            {home.beginning.paragraphs.map((p) => (
+              <Reveal key={p}>
+                <p>{p}</p>
+              </Reveal>
+            ))}
+          </div>
+          <ImageSlot id="home-beginning" />
         </div>
       </Section>
 
@@ -80,7 +83,8 @@ export default function Home() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {home.ai.items.map((item, i) => (
             <Reveal key={item.n} delay={i * 120}>
-              <div className="h-full rounded-xl border border-line-dark bg-panel-soft p-8 sm:p-10">
+              <div className="h-full rounded-xl border border-line-dark bg-panel-soft p-6 sm:p-8">
+                <ImageSlot id={i === 0 ? "home-ai-email" : "home-ai-leads"} className="mb-6 !border-line-dark !bg-panel" />
                 <span className="text-sm font-semibold tabular-nums text-accent-light">{item.n}</span>
                 <h3 className="mt-4 text-xl font-semibold tracking-tight text-paper">{item.title}</h3>
                 <p className="mt-2 font-medium text-paper/90">{item.tagline}</p>
@@ -124,7 +128,8 @@ export default function Home() {
             const t = channelTheme[u.channel as ChannelKey];
             return (
               <Reveal key={u.title} delay={i * 100}>
-                <div className="h-full rounded-xl border border-line bg-surface-2 p-7">
+                <div className="h-full rounded-xl border border-line bg-surface-2 p-5">
+                  <ImageSlot id={`home-usecase-${u.channel}`} className="mb-5" />
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     <t.icon size={14} />
                     {t.label}

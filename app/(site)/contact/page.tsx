@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Compass, HelpCircle } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { ImageSlot } from "@/components/site/ImageSlot";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -41,6 +42,7 @@ export default function Page() {
                 );
               })}
             </div>
+            <ImageSlot id="contact-side" className="mt-8" />
           </div>
           <ContactForm />
         </div>

@@ -7,7 +7,7 @@ import { FaqList } from "./FaqList";
 import { CtaBand } from "./CtaBand";
 import { CtaButtons } from "./CtaButtons";
 import { channelTheme } from "./channelTheme";
-import { ChannelVisual } from "./ChannelVisual";
+import { ImageSlot } from "./ImageSlot";
 
 export function ChannelPage({ c }: { c: ChannelPageContent }) {
   const theme = channelTheme[c.key];
@@ -18,7 +18,7 @@ export function ChannelPage({ c }: { c: ChannelPageContent }) {
         eyebrow={c.eyebrow}
         title={c.h1}
         actions={<CtaButtons />}
-        visual={<ChannelVisual channel={c.key} />}
+        visual={<ImageSlot id={`${c.key}-hero`} />}
       >
         {c.intro.map((p) => (
           <p key={p}>{p}</p>
@@ -30,6 +30,7 @@ export function ChannelPage({ c }: { c: ChannelPageContent }) {
         return (
           <Section key={s.id} id={s.id} tone={dark ? "dark" : i % 2 === 1 ? "soft" : "base"}>
             <SectionHeading title={s.title} text={s.text} dark={dark} />
+            {s.id === "ai" && <ImageSlot id={`${c.key}-ai`} className="mt-10" />}
             {s.layout === "cards" && <FeatureCards items={s.items} color={theme.color} />}
             {s.layout === "steps" && <Steps items={s.items} />}
           </Section>
@@ -40,6 +41,7 @@ export function ChannelPage({ c }: { c: ChannelPageContent }) {
         <>
           <Section tone="soft">
             <SectionHeading title={c.email.reply.title} text={c.email.reply.text} />
+            <ImageSlot id="email-reply" className="mt-10" />
             <FeatureCards items={c.email.reply.points} color={theme.color} />
           </Section>
 
