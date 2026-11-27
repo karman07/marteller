@@ -28,7 +28,10 @@ const themeScript = `
 (function () {
   try {
     var stored = localStorage.getItem("marteller-theme");
-    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    // Public marketing pages default to the light theme; the dashboard keeps
+    // following the OS preference. An explicit toggle choice always wins.
+    var inDashboard = location.pathname.indexOf("/dashboard") === 0;
+    var theme = stored || (inDashboard && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     if (theme === "dark") document.documentElement.classList.add("dark");
   } catch (e) {}
 })();
