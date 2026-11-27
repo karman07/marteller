@@ -28,7 +28,7 @@ export function Logo({ className = "" }: { className?: string }) {
     >
       <Logomark className="h-7 w-7 text-accent" />
       <span className="text-lg font-extrabold tracking-tight">
-        Marteller
+        Martellar
       </span>
     </span>
   );

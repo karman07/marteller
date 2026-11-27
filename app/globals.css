@@ -4,9 +4,9 @@
 
 :root {
   /* Warm cream / beige backgrounds */
-  --background: #f1ede5;
-  --background-soft: #f7f3eb;
-  --background-deep: #e8e1d6;
+  --background: #f7f3ec;
+  --background-soft: #fbf8f2;
+  --background-deep: #ece5d9;
   --surface-2: #ffffff;
 
   /* Deep near-black / dark brown — constant across themes, used for
@@ -24,9 +24,14 @@
   --text-muted: #8b847c;
 
   /* Warm orange accent */
-  --accent: #d96a36;
-  --accent-light: #e78652;
-  --accent-soft: #f0b08a;
+  --accent: #e0561f;
+  --accent-light: #f0804f;
+  --accent-soft: #fbdcc9;
+
+  /* Channel identity colors (marketing site) */
+  --ch-whatsapp: #17a34a;
+  --ch-sms: #4a5bd8;
+  --ch-email: #e0561f;
 
   --border: #d5cec2;
 
@@ -50,9 +55,13 @@
   --text-secondary: #c9bfb2;
   --text-muted: #756e65;
 
-  --accent: #e78652;
-  --accent-light: #f0b08a;
+  --accent: #f0804f;
+  --accent-light: #f6a87f;
   --accent-soft: #3a2418;
+
+  --ch-whatsapp: #34c26b;
+  --ch-sms: #8190f5;
+  --ch-email: #f0804f;
 
   --border: #39332e;
 
@@ -72,6 +81,9 @@
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
   --color-accent-soft: var(--accent-soft);
+  --color-wa: var(--ch-whatsapp);
+  --color-sms: var(--ch-sms);
+  --color-mail: var(--ch-email);
 
   --color-ink: var(--text-primary);
   --color-ink-soft: var(--text-secondary);
@@ -178,3 +190,127 @@ body {
   );
   background-size: 22px 22px;
 }
+
+.bg-hero-glow {
+  background:
+    radial-gradient(60% 50% at 85% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 0% 30%, color-mix(in srgb, var(--ch-sms) 10%, transparent), transparent 70%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-light) 60%, #f5b04a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-chevron { transform: rotate(180deg); }
+
+/* ------------------------------------------------------------------
+   WowDash-inspired theme — applied ONLY to the public marketing pages
+   via <div class="theme-wow"> in app/(site)/layout.tsx. The dashboard
+   keeps the original warm palette.
+   ------------------------------------------------------------------ */
+.theme-wow {
+  --background: #ffffff;
+  --background-soft: #f7f9ff;
+  --background-deep: #eef3ff;
+  --surface-2: #ffffff;
+
+  --foreground: #0b1330;
+  --foreground-soft: #131d47;
+  --card-dark: #0e1738;
+  --paper: #f4f7ff;
+  --border-dark: #26325f;
+
+  --text-primary: #101828;
+  --text-secondary: #475467;
+  --text-muted: #98a2b3;
+
+  --accent: #487fff;
+  --accent-light: #7ba1ff;
+  --accent-soft: #e3ecff;
+  --border: #e4e7ec;
+
+  --ch-whatsapp: #22c55e;
+  --ch-sms: #8b5cf6;
+  --ch-email: #ff7a1a;
+
+  --btn-radius: 10px;
+  --btn-bg: #487fff;
+  --btn-fg: #ffffff;
+  --btn-bg-hover: #3a6de0;
+  --btn-outline: #487fff;
+  --btn-outline-fg: #487fff;
+
+  font-family: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.dark .theme-wow {
+  --background: #0a0f1f;
+  --background-soft: #0f1630;
+  --background-deep: #0c1226;
+  --surface-2: #121a36;
+
+  --foreground: #060a18;
+  --foreground-soft: #0f1630;
+  --card-dark: #0a1024;
+  --paper: #eaf0ff;
+  --border-dark: #232e57;
+
+  --text-primary: #f1f5ff;
+  --text-secondary: #b6c0dc;
+  --text-muted: #7a86a8;
+
+  --accent: #6c97ff;
+  --accent-light: #9bb8ff;
+  --accent-soft: #1a2652;
+  --border: #232e57;
+
+  --ch-whatsapp: #34d27b;
+  --ch-sms: #a78bfa;
+  --ch-email: #ff9440;
+
+  --btn-bg: #5b8cff;
+  --btn-bg-hover: #7ba1ff;
+  --btn-outline: #6c97ff;
+  --btn-outline-fg: #9bb8ff;
+}
+
+.theme-wow .font-black { font-weight: 800; }
+
+.theme-wow .bg-hero-glow {
+  background:
+    radial-gradient(45% 55% at 8% 20%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(45% 55% at 95% 25%, rgba(255, 140, 90, 0.18), transparent 70%),
+    radial-gradient(50% 45% at 50% 0%, rgba(72, 127, 255, 0.12), transparent 70%);
+}
+.dark .theme-wow .bg-hero-glow {
+  background:
+    radial-gradient(45% 55% at 8% 20%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(45% 55% at 95% 25%, rgba(255, 140, 90, 0.14), transparent 70%),
+    radial-gradient(50% 45% at 50% 0%, rgba(72, 127, 255, 0.2), transparent 70%);
+}
+
+.theme-wow .text-gradient {
+  background: linear-gradient(100deg, #7ba1ff 0%, #b18cff 60%, #ff9a6a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pastel gradient card palettes (reference: WowDash feature tiles) */
+.pastel-0 { --p-from: #f1e9ff; --p-to: #fdeefe; --p-icon-a: #a855f7; --p-icon-b: #6366f1; }
+.pastel-1 { --p-from: #e6efff; --p-to: #f3faff; --p-icon-a: #3b82f6; --p-icon-b: #38bdf8; }
+.pastel-2 { --p-from: #ffeee2; --p-to: #fffaf3; --p-icon-a: #ff7a1a; --p-icon-b: #f95d0c; }
+.pastel-3 { --p-from: #e4f7e8; --p-to: #f6fdee; --p-icon-a: #22c55e; --p-icon-b: #84cc16; }
+.dark .pastel-0 { --p-from: #1d1740; --p-to: #1a1233; }
+.dark .pastel-1 { --p-from: #11214a; --p-to: #0f1a36; }
+.dark .pastel-2 { --p-from: #2b1a14; --p-to: #1f1410; }
+.dark .pastel-3 { --p-from: #11291c; --p-to: #0e1f16; }
+.pastel-card { background: linear-gradient(120deg, var(--p-from), var(--p-to)); }
+.pastel-icon { background: linear-gradient(135deg, var(--p-icon-a), var(--p-icon-b)); }

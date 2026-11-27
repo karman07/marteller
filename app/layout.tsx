@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { PageViewTracker } from "@/components/PageViewTracker";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,9 +16,12 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Marteller — Every Customer. Every Channel. One Platform.",
+  title: {
+    default: "Martellar | Bulk Messaging & Customer Engagement Platform",
+    template: "%s",
+  },
   description:
-    "Marteller helps businesses send, manage, and automate customer communication through WhatsApp, Email, and SMS — from one powerful platform.",
+    "Reach customers with bulk WhatsApp, SMS and Email messaging. AI helps you answer email enquiries and identify interested leads from WhatsApp and SMS replies.",
 };
 
 const themeScript = `
@@ -31,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

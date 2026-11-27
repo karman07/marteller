@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Container } from "./ui/Container";
 import { Button } from "./ui/Button";
@@ -9,33 +11,40 @@ import { Logo } from "./Logo";
 import { useAuth } from "@/context/AuthContext";
 
 const links = [
-  { label: "Products", href: "#platform" },
-  { label: "Solutions", href: "#use-cases" },
-  { label: "Developers", href: "#developers" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Resources", href: "#footer" },
+  { label: "WhatsApp", href: "/whatsapp" },
+  { label: "SMS", href: "/sms" },
+  { label: "Email", href: "/email" },
+  { label: "Industries", href: "/industries" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, loading, openLoginModal, logout } = useAuth();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-md">
       <Container className="flex h-18 items-center justify-between py-4">
-        <a href="#top">
+        <Link href="/">
           <Logo />
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+              className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === link.href
+                  ? "bg-accent-soft text-accent"
+                  : "text-ink-soft hover:bg-cream-secondary hover:text-ink"
+              }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -84,14 +93,14 @@ export function Navbar() {
         <div className="border-t border-line/70 bg-cream lg:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="rounded-lg px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-cream-secondary hover:text-ink"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-2 flex items-center gap-3 border-t border-line/70 pt-4">
               {!loading && user ? (
