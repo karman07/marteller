@@ -29,7 +29,7 @@ export default function Page() {
 
       <Section tone="soft">
         <SectionHeading eyebrow={c.compare.eyebrow} title={c.compare.title} />
-        <Reveal className="mt-10 overflow-x-auto rounded-3xl border border-line bg-surface">
+        <Reveal className="mt-10 overflow-x-auto rounded-xl border border-line bg-surface-2">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-line bg-cream-secondary/60">

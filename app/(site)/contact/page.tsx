@@ -30,10 +30,8 @@ export default function Page() {
                 const Icon = icons[i];
                 return (
                   <Reveal key={p.title} delay={i * 100}>
-                    <div className="flex gap-4 rounded-3xl border border-line bg-surface p-6">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                        <Icon size={20} />
-                      </span>
+                    <div className="flex gap-4 rounded-xl border border-line bg-surface-2 p-6">
+                      <Icon size={20} className="mt-0.5 shrink-0 text-accent" />
                       <div>
                         <h3 className="text-lg font-bold tracking-tight text-ink">{p.title}</h3>
                         <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{p.text}</p>

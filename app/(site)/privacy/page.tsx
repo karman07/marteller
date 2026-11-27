@@ -12,7 +12,7 @@ export default function Page() {
     <section className="bg-cream py-16 sm:py-24">
       <Container>
         <article className="mx-auto max-w-3xl">
-          <h1 className="text-4xl font-black tracking-tight text-ink sm:text-5xl">{c.h1}</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">{c.h1}</h1>
           <p className="mt-3 text-sm font-medium text-ink-muted">Last Updated: {c.lastUpdated}</p>
           <div className="mt-8 space-y-4 text-lg leading-relaxed text-ink-soft">
             {c.intro.map((p) => (
@@ -22,7 +22,7 @@ export default function Page() {
 
           {c.sections.map((s, i) => (
             <section key={s.title} className="mt-12">
-              <h2 className="text-2xl font-black tracking-tight text-ink">
+              <h2 className="text-2xl font-bold tracking-tight text-ink">
                 <span className="mr-2 text-accent">{i + 1}.</span>
                 {s.title}
               </h2>
@@ -44,7 +44,7 @@ export default function Page() {
             </section>
           ))}
 
-          <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
+          <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface-2">
             {c.contact.map(([k, v]) => (
               <div key={k} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:gap-6">
                 <dt className="w-44 shrink-0 text-sm font-semibold text-ink">{k}</dt>

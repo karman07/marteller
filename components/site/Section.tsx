@@ -44,7 +44,7 @@ export function SectionHeading({
     <Reveal className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       {eyebrow && <SectionLabel>{eyebrow}</SectionLabel>}
       <h2
-        className={`${eyebrow ? "mt-4" : ""} text-balance text-3xl font-black tracking-tight sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1] ${
+        className={`${eyebrow ? "mt-4" : ""} text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:leading-[1.15] ${
           dark ? "text-paper" : "text-ink"
         }`}
       >

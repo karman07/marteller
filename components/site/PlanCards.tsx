@@ -17,20 +17,20 @@ export function PlanCards({ plans }: { plans: Plan[] }) {
         return (
           <Reveal key={plan.name} delay={i * 100}>
             <div
-              className={`relative flex h-full flex-col rounded-3xl p-8 ${
+              className={`relative flex h-full flex-col rounded-xl p-8 ${
                 hl
-                  ? "bg-panel text-paper shadow-[0_30px_60px_-24px_rgba(27,22,18,0.45)] ring-2 ring-accent"
-                  : "border border-line bg-surface text-ink"
+                  ? "bg-panel text-paper"
+                  : "border border-line bg-surface-2 text-ink"
               }`}
             >
               {hl && (
-                <span className="absolute -top-3 left-8 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <span className="absolute -top-3 left-8 rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
                   Most Popular
                 </span>
               )}
               <h3 className="text-xl font-bold tracking-tight">{plan.name}</h3>
               <p className="mt-4 flex items-baseline gap-1">
-                <span className="text-5xl font-black tracking-tight">{plan.price}</span>
+                <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
                 <span className={hl ? "text-paper/60" : "text-ink-soft"}>/month</span>
               </p>
               <p className={`mt-4 text-sm leading-relaxed ${hl ? "text-paper/70" : "text-ink-soft"}`}>

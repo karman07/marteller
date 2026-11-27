@@ -22,9 +22,8 @@ export default function Page() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {c.items.map((item, i) => (
             <Reveal key={item.name} delay={(i % 3) * 70}>
-              <div className="group h-full rounded-3xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_24px_48px_-28px_rgba(27,22,18,0.35)]">
-                <span className="text-xs font-bold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-lg font-bold tracking-tight text-ink">{item.name}</h3>
+              <div className="h-full rounded-xl border border-line bg-surface-2 p-6 transition-colors hover:border-accent/40">
+                <h3 className="text-base font-semibold tracking-tight text-ink">{item.name}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{item.text}</p>
               </div>
             </Reveal>

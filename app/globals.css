@@ -209,46 +209,46 @@ details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-chevron { transform: rotate(180deg); }
 
 /* ------------------------------------------------------------------
-   WowDash-inspired theme — applied ONLY to the public marketing pages
-   via <div class="theme-wow"> in app/(site)/layout.tsx. The dashboard
-   keeps the original warm palette.
+   Restrained product theme: neutral slate surfaces, one blue accent.
+   Applied app-wide via <body class="theme-wow">.
    ------------------------------------------------------------------ */
 .theme-wow {
   --background: #ffffff;
-  --background-soft: #f7f9ff;
-  --background-deep: #eef3ff;
+  --background-soft: #f8fafc;
+  --background-deep: #f1f5f9;
   --surface-2: #ffffff;
 
-  --foreground: #0b1330;
-  --foreground-soft: #131d47;
-  --card-dark: #0e1738;
-  --paper: #f4f7ff;
-  --border-dark: #26325f;
+  --foreground: #0f172a;
+  --foreground-soft: #1e293b;
+  --card-dark: #111c33;
+  --paper: #f8fafc;
+  --border-dark: #263449;
 
-  --text-primary: #101828;
-  --text-secondary: #475467;
-  --text-muted: #98a2b3;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
 
-  --accent: #487fff;
-  --accent-light: #7ba1ff;
-  --accent-soft: #e3ecff;
-  --border: #e4e7ec;
+  --accent: #2f6bff;
+  --accent-light: #6f98ff;
+  --accent-soft: #eaf0ff;
+  --border: #e2e8f0;
 
-  --ch-whatsapp: #22c55e;
-  --ch-sms: #8b5cf6;
-  --ch-email: #ff7a1a;
+  /* Marketing channel identity collapses to the single accent. */
+  --ch-whatsapp: var(--accent);
+  --ch-sms: var(--accent);
+  --ch-email: var(--accent);
 
-  /* Chart / channel series — matches marketing channel colours */
-  --series-whatsapp: #22c55e;
-  --series-email: #ff7a1a;
-  --series-sms: #8b5cf6;
+  /* Dashboard chart series must stay distinguishable. */
+  --series-whatsapp: #16a34a;
+  --series-email: #ea7a1f;
+  --series-sms: #6d5bd0;
 
-  --btn-radius: 10px;
-  --btn-bg: #487fff;
+  --btn-radius: 8px;
+  --btn-bg: #2f6bff;
   --btn-fg: #ffffff;
-  --btn-bg-hover: #3a6de0;
-  --btn-outline: #487fff;
-  --btn-outline-fg: #487fff;
+  --btn-bg-hover: #1f56e0;
+  --btn-outline: #cbd5e1;
+  --btn-outline-fg: #0f172a;
 
   font-family: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   background: var(--background);
@@ -256,70 +256,42 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 }
 
 .dark .theme-wow {
-  --background: #0a0f1f;
-  --background-soft: #0f1630;
-  --background-deep: #0c1226;
-  --surface-2: #121a36;
+  --background: #0b1220;
+  --background-soft: #0f172a;
+  --background-deep: #0d1424;
+  --surface-2: #111a2e;
 
-  --foreground: #060a18;
-  --foreground-soft: #0f1630;
-  --card-dark: #0a1024;
-  --paper: #eaf0ff;
-  --border-dark: #232e57;
+  --foreground: #070c18;
+  --foreground-soft: #0f172a;
+  --card-dark: #0a101f;
+  --paper: #e8eefc;
+  --border-dark: #1f2b44;
 
-  --text-primary: #f1f5ff;
-  --text-secondary: #b6c0dc;
-  --text-muted: #7a86a8;
+  --text-primary: #f1f5f9;
+  --text-secondary: #a8b3c7;
+  --text-muted: #6b7a93;
 
-  --accent: #6c97ff;
-  --accent-light: #9bb8ff;
-  --accent-soft: #1a2652;
-  --border: #232e57;
-
-  --ch-whatsapp: #34d27b;
-  --ch-sms: #a78bfa;
-  --ch-email: #ff9440;
+  --accent: #6b94ff;
+  --accent-light: #9db8ff;
+  --accent-soft: #16213f;
+  --border: #1f2b44;
 
   --series-whatsapp: #34d27b;
-  --series-email: #ff9440;
-  --series-sms: #a78bfa;
+  --series-email: #f59a4b;
+  --series-sms: #9b8cf0;
 
-  --btn-bg: #5b8cff;
-  --btn-bg-hover: #7ba1ff;
-  --btn-outline: #6c97ff;
-  --btn-outline-fg: #9bb8ff;
+  --btn-bg: #4f7dff;
+  --btn-bg-hover: #6b94ff;
+  --btn-outline: #2a3a5c;
+  --btn-outline-fg: #e2e8f0;
 }
 
-.theme-wow .font-black { font-weight: 800; }
+.theme-wow .font-black { font-weight: 700; }
+.theme-wow h1, .theme-wow h2 { letter-spacing: -0.02em; }
 
-.theme-wow .bg-hero-glow {
-  background:
-    radial-gradient(45% 55% at 8% 20%, rgba(139, 92, 246, 0.16), transparent 70%),
-    radial-gradient(45% 55% at 95% 25%, rgba(255, 140, 90, 0.18), transparent 70%),
-    radial-gradient(50% 45% at 50% 0%, rgba(72, 127, 255, 0.12), transparent 70%);
-}
-.dark .theme-wow .bg-hero-glow {
-  background:
-    radial-gradient(45% 55% at 8% 20%, rgba(139, 92, 246, 0.22), transparent 70%),
-    radial-gradient(45% 55% at 95% 25%, rgba(255, 140, 90, 0.14), transparent 70%),
-    radial-gradient(50% 45% at 50% 0%, rgba(72, 127, 255, 0.2), transparent 70%);
-}
+/* Decorative effects are intentionally disabled. */
+.theme-wow .bg-hero-glow { background: none; }
+.theme-wow .text-gradient { background: none; color: var(--accent-light); }
 
-.theme-wow .text-gradient {
-  background: linear-gradient(100deg, #7ba1ff 0%, #b18cff 60%, #ff9a6a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Pastel gradient card palettes (reference: WowDash feature tiles) */
-.pastel-0 { --p-from: #f1e9ff; --p-to: #fdeefe; --p-icon-a: #a855f7; --p-icon-b: #6366f1; }
-.pastel-1 { --p-from: #e6efff; --p-to: #f3faff; --p-icon-a: #3b82f6; --p-icon-b: #38bdf8; }
-.pastel-2 { --p-from: #ffeee2; --p-to: #fffaf3; --p-icon-a: #ff7a1a; --p-icon-b: #f95d0c; }
-.pastel-3 { --p-from: #e4f7e8; --p-to: #f6fdee; --p-icon-a: #22c55e; --p-icon-b: #84cc16; }
-.dark .pastel-0 { --p-from: #1d1740; --p-to: #1a1233; }
-.dark .pastel-1 { --p-from: #11214a; --p-to: #0f1a36; }
-.dark .pastel-2 { --p-from: #2b1a14; --p-to: #1f1410; }
-.dark .pastel-3 { --p-from: #11291c; --p-to: #0e1f16; }
-.pastel-card { background: linear-gradient(120deg, var(--p-from), var(--p-to)); }
-.pastel-icon { background: linear-gradient(135deg, var(--p-icon-a), var(--p-icon-b)); }
+/* Flat bordered card (replaces the old pastel gradient tiles). */
+.pastel-card { background: var(--surface-2); }

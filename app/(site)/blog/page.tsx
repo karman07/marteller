@@ -17,11 +17,9 @@ export default function Page() {
         <p>{c.intro}</p>
       </PageHero>
       <Section tone="soft">
-        <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-line bg-surface p-12 text-center">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-            <BookOpen size={26} />
-          </span>
-          <h2 className="mt-6 text-2xl font-black tracking-tight text-ink">Articles are on the way</h2>
+        <div className="mx-auto max-w-xl rounded-xl border border-dashed border-line bg-surface-2 p-12 text-center">
+          <BookOpen size={28} className="mx-auto text-accent" />
+          <h2 className="mt-6 text-2xl font-bold tracking-tight text-ink">Articles are on the way</h2>
           <p className="mt-2 text-ink-soft">
             We&apos;re preparing our first posts on business messaging, customer engagement and AI.
           </p>

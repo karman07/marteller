@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { CtaBand } from "@/components/site/CtaBand";
 import { CtaButtons } from "@/components/site/CtaButtons";
-import { channelTheme, tint, type ChannelKey } from "@/components/site/channelTheme";
+import { channelTheme, type ChannelKey } from "@/components/site/channelTheme";
 import { aboutPage as c, ROUTES } from "@/lib/siteContent";
 
 export const metadata: Metadata = {
@@ -44,13 +44,10 @@ export default function Page() {
               <Reveal key={o.key} delay={i * 100}>
                 <Link
                   href={hrefs[o.key]}
-                  className="block h-full rounded-3xl border border-line bg-surface p-8 transition-all hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(27,22,18,0.3)]"
-                  style={{ borderTopWidth: 4, borderTopColor: t.color }}
+                  className="block h-full rounded-xl border border-line bg-surface-2 p-7 transition-colors hover:border-accent/40"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: tint(t.color, 16), color: t.color }}>
-                    <t.icon size={22} />
-                  </span>
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-ink">{o.title}</h3>
+                  <t.icon size={20} className="text-accent" />
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">{o.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{o.text}</p>
                 </Link>
               </Reveal>

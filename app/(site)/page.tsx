@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { CtaButtons } from "@/components/site/CtaButtons";
 import { PlanCards } from "@/components/site/PlanCards";
 import { HomeHeroVisual } from "@/components/site/HomeHeroVisual";
-import { channelTheme, tint, type ChannelKey } from "@/components/site/channelTheme";
+import { channelTheme, type ChannelKey } from "@/components/site/channelTheme";
 import { home, pricingPage, ROUTES } from "@/lib/siteContent";
 
 export const metadata: Metadata = {
@@ -55,18 +55,12 @@ export default function Home() {
               <Reveal key={ch.key} delay={i * 100}>
                 <Link
                   href={ch.href}
-                  className="group flex h-full flex-col rounded-3xl border border-line bg-surface p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(27,22,18,0.3)]"
-                  style={{ borderTopWidth: 4, borderTopColor: t.color }}
+                  className="group flex h-full flex-col rounded-xl border border-line bg-surface-2 p-7 transition-colors hover:border-accent/40"
                 >
-                  <span
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                    style={{ background: tint(t.color, 16), color: t.color }}
-                  >
-                    <t.icon size={22} />
-                  </span>
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-ink">{ch.title}</h3>
+                  <t.icon size={22} className="text-accent" />
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">{ch.title}</h3>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{ch.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: t.color }}>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
                     Learn more
                     <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
                   </span>
@@ -86,10 +80,10 @@ export default function Home() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {home.ai.items.map((item, i) => (
             <Reveal key={item.n} delay={i * 120}>
-              <div className="h-full rounded-3xl border border-line-dark bg-panel-soft p-8 sm:p-10">
-                <span className="text-5xl font-black text-gradient">{item.n}</span>
-                <h3 className="mt-4 text-2xl font-bold tracking-tight text-paper">{item.title}</h3>
-                <p className="mt-2 font-semibold text-accent-light">{item.tagline}</p>
+              <div className="h-full rounded-xl border border-line-dark bg-panel-soft p-8 sm:p-10">
+                <span className="text-sm font-semibold tabular-nums text-accent-light">{item.n}</span>
+                <h3 className="mt-4 text-xl font-semibold tracking-tight text-paper">{item.title}</h3>
+                <p className="mt-2 font-medium text-paper/90">{item.tagline}</p>
                 <p className="mt-4 leading-relaxed text-paper/75">{item.text}</p>
               </div>
             </Reveal>
@@ -98,7 +92,7 @@ export default function Home() {
         <Reveal className="mt-10">
           <Link
             href={ROUTES.faq}
-            className="inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-semibold text-accent transition-colors hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-lg bg-paper px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white"
           >
             {home.ai.cta}
             <ArrowRight size={16} />
@@ -130,16 +124,12 @@ export default function Home() {
             const t = channelTheme[u.channel as ChannelKey];
             return (
               <Reveal key={u.title} delay={i * 100}>
-                <div className="h-full rounded-3xl border border-line bg-surface p-8">
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-ink"
-                    style={{ background: tint(t.color, 16) }}
-                  >
-                    <t.icon size={13} style={{ color: t.color }} />
+                <div className="h-full rounded-xl border border-line bg-surface-2 p-7">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                    <t.icon size={14} />
                     {t.label}
                   </span>
-                  <h3 className="mt-5 text-xl font-bold leading-snug tracking-tight text-ink">
-                    <span className="mr-2 text-accent">{i + 1}.</span>
+                  <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-ink">
                     {u.title}
                   </h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{u.text}</p>
@@ -168,7 +158,7 @@ export default function Home() {
         <Reveal className="mt-10 text-center">
           <Link
             href={ROUTES.pricing}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {home.plansIntro.cta}
             <ArrowRight size={16} />

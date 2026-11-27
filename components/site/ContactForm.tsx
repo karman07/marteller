@@ -42,16 +42,16 @@ export function ContactForm() {
 
   if (done) {
     return (
-      <div className="rounded-3xl border border-line bg-surface p-10 text-center">
+      <div className="rounded-xl border border-line bg-surface-2 p-10 text-center">
         <CheckCircle2 size={44} className="mx-auto text-accent" />
-        <h3 className="mt-5 text-2xl font-black tracking-tight text-ink">Thanks, we&apos;ve got your details.</h3>
+        <h3 className="mt-5 text-2xl font-bold tracking-tight text-ink">Thanks, we&apos;ve got your details.</h3>
         <p className="mt-2 text-ink-soft">Our team will get back to you shortly.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="rounded-xl border border-line bg-surface-2 p-6 sm:p-8">
       <div className="inline-flex rounded-[12px] border border-line bg-cream p-1 text-sm font-semibold">
         {(
           [
