@@ -20,6 +20,7 @@ import { SalesService } from './sales.service';
 import { SalesController } from './sales.controller';
 import { SalesLeadsService } from './sales-leads.service';
 import { SalesLeadsController } from './sales-leads.controller';
+import { PublicEnquiriesController } from './public-enquiries.controller';
 import { SalesGuard } from './sales.guard';
 
 @Module({
@@ -43,7 +44,7 @@ import { SalesGuard } from './sales.guard';
       { name: SalesLead.name, schema: SalesLeadSchema },
     ]),
   ],
-  controllers: [SalesController, SalesLeadsController],
+  controllers: [SalesController, SalesLeadsController, PublicEnquiriesController],
   providers: [SalesService, SalesLeadsService, SalesGuard],
   // AdminModule reuses these services directly (same applicant/lead data,
   // different guard) rather than duplicating the query/update logic.
