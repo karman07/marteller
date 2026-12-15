@@ -17,7 +17,7 @@ export function ImageSlot({
   const def: ImageSlotDef | undefined =
     industry !== undefined ? industryImage(industry) : id ? siteImages[id] : undefined;
   if (!def) return null;
-  const alt = label ?? def.alt;
+  const alt = def.src ? def.alt : (label ?? def.alt);
 
   return (
     <div
@@ -26,7 +26,13 @@ export function ImageSlot({
     >
       {def.src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={def.src} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={def.src}
+          alt={alt}
+          loading={def.priority ? "eager" : "lazy"}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       ) : (
         <div
           className="absolute inset-0 flex flex-col items-center justify-center gap-2 border border-dashed border-line-dark/30 text-ink-muted"
