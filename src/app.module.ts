@@ -25,6 +25,7 @@ import { DocumentRequestsModule } from './document-requests/document-requests.mo
 import { MailCoreModule } from './mail-core/mail-core.module';
 import { MailModule } from './mail/mail.module';
 import { BillingModule } from './billing/billing.module';
+import { AffiliatesModule } from './affiliates/affiliates.module';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { BillingModule } from './billing/billing.module';
     MailCoreModule,
     MailModule,
     BillingModule,
+    AffiliatesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

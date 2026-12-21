@@ -12,6 +12,7 @@ import { User, UserDocument } from '../users/schemas/user.schema';
 import { RazorpayService } from '../billing/razorpay.service';
 import { WalletTransaction, WalletTransactionDocument } from './schemas/wallet-transaction.schema';
 import { WalletTopupOrder, WalletTopupOrderDocument } from './schemas/wallet-topup-order.schema';
+import { AffiliatesService } from '../affiliates/affiliates.service';
 
 @Injectable()
 export class WalletService {
@@ -23,6 +24,7 @@ export class WalletService {
     private readonly topupOrderModel: Model<WalletTopupOrderDocument>,
     private readonly razorpayService: RazorpayService,
     private readonly config: ConfigService,
+    private readonly affiliatesService: AffiliatesService,
   ) {}
 
   isDevBypassEnabled(): boolean {
@@ -139,7 +141,12 @@ export class WalletService {
     order.razorpayPaymentId = paymentId;
     await order.save();
 
-    return this.addBalance(userId, order.amountPaise, 'Credits purchased via Razorpay');
+    const result = await this.addBalance(userId, order.amountPaise, 'Credits purchased via Razorpay');
+    // Only real, signature-verified payments earn affiliate commission.
+    await this.affiliatesService
+      .recordPaymentCommission(userId, order.amountPaise, orderId)
+      .catch(() => undefined);
+    return result;
   }
 
   // Dev-only instant credit, with no payment at all — the old behavior,
