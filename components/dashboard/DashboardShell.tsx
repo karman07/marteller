@@ -13,7 +13,6 @@ import {
   Workflow,
   Bot,
   Receipt,
-  Handshake,
   User,
   LogOut,
 } from "lucide-react";
@@ -49,7 +48,6 @@ const BOTTOM_NAV_BEFORE_AI = [
   { href: "/dashboard/workflows", label: "Workflows", icon: Workflow },
 ];
 const BOTTOM_NAV_AFTER_AI = [
-  { href: "/dashboard/affiliates", label: "Affiliates", icon: Handshake },
   { href: "/dashboard/billing", label: "Billing & Usage", icon: Receipt },
   { href: "/dashboard/profile", label: "Profile", icon: User },
 ];

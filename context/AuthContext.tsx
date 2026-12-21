@@ -12,6 +12,7 @@ import { signOut } from "firebase/auth";
 import { firebaseAuth } from "@/lib/firebase";
 import { AppUser, clearToken, fetchMe, getToken, setToken } from "@/lib/api";
 import { trackFunnelStep } from "@/lib/analytics";
+import { flushRef } from "@/lib/affiliateRef";
 
 type AuthContextValue = {
   user: AppUser | null;
@@ -52,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // call site, so this approximates "browsing session ended in an
     // authenticated session" rather than a strict first-time-signup event.
     trackFunnelStep("signup_completed");
+    flushRef();
   }, []);
 
   const updateUser = useCallback((nextUser: AppUser) => {

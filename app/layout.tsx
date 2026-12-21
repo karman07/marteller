@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { PageViewTracker } from "@/components/PageViewTracker";
+import { AffiliateRefCapture } from "@/components/AffiliateRefCapture";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="theme-wow min-h-full flex flex-col bg-cream text-ink">
         <AuthProvider>
           <PageViewTracker />
+          <AffiliateRefCapture />
           {children}
           <AuthModal />
         </AuthProvider>
