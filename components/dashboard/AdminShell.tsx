@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Handshake,
   Activity,
   CreditCard,
   IndianRupee,
@@ -47,6 +48,7 @@ const NAV_GROUPS = [
       { href: "/plans", label: "Plans", icon: CreditCard },
       { href: "/pricing", label: "Pricing", icon: Tag },
       { href: "/revenue", label: "Revenue", icon: IndianRupee },
+      { href: "/affiliates", label: "Affiliates", icon: Handshake },
     ],
   },
 ];
