@@ -33,6 +33,7 @@ export type AppUser = {
   countryIso2: string | null;
   countryDialCode: string | null;
   onboarded: boolean;
+  role?: "customer" | "sales" | "admin";
 };
 
 // Called after email/password or Google sign-in, and again after linking a
