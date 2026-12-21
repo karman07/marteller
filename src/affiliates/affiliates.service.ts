@@ -141,6 +141,89 @@ export class AffiliatesService {
     };
   }
 
+  // Analytics for the admin page: a daily series over the last `days` days
+  // plus per-affiliate numbers (all-time and within the window).
+  async analytics(days = 30) {
+    const range = Math.min(Math.max(Math.floor(days) || 30, 1), 365);
+    const since = new Date();
+    since.setHours(0, 0, 0, 0);
+    since.setDate(since.getDate() - (range - 1));
+
+    const day = { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } };
+    const [affiliates, selAll, selRange, comAll, comRange, dailyCom, dailySel] = await Promise.all([
+      this.affiliateModel.find().sort({ createdAt: -1 }).exec(),
+      this.selectionModel.aggregate<{ _id: string; n: number }>([{ $group: { _id: '$affiliateId', n: { $sum: 1 } } }]),
+      this.selectionModel.aggregate<{ _id: string; n: number }>([
+        { $match: { createdAt: { $gte: since } } },
+        { $group: { _id: '$affiliateId', n: { $sum: 1 } } },
+      ]),
+      this.commissionModel.aggregate<{ _id: string; paid: number; commission: number; payments: number }>([
+        { $group: { _id: '$affiliateId', paid: { $sum: '$amountPaise' }, commission: { $sum: '$commissionPaise' }, payments: { $sum: 1 } } },
+      ]),
+      this.commissionModel.aggregate<{ _id: string; paid: number; commission: number; payments: number }>([
+        { $match: { createdAt: { $gte: since } } },
+        { $group: { _id: '$affiliateId', paid: { $sum: '$amountPaise' }, commission: { $sum: '$commissionPaise' }, payments: { $sum: 1 } } },
+      ]),
+      this.commissionModel.aggregate<{ _id: string; paid: number; commission: number }>([
+        { $match: { createdAt: { $gte: since } } },
+        { $group: { _id: day, paid: { $sum: '$amountPaise' }, commission: { $sum: '$commissionPaise' } } },
+      ]),
+      this.selectionModel.aggregate<{ _id: string; n: number }>([
+        { $match: { createdAt: { $gte: since } } },
+        { $group: { _id: day, n: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const m = <T extends { _id: string }>(rows: T[]) => new Map(rows.map((r) => [r._id, r]));
+    const sAll = m(selAll), sRange = m(selRange), cAll = m(comAll), cRange = m(comRange);
+    const dc = m(dailyCom), ds = m(dailySel);
+
+    const series: { day: string; paidPaise: number; commissionPaise: number; newSelections: number }[] = [];
+    for (let i = 0; i < range; i++) {
+      const d = new Date(since);
+      d.setDate(since.getDate() + i);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      series.push({
+        day: key,
+        paidPaise: dc.get(key)?.paid ?? 0,
+        commissionPaise: dc.get(key)?.commission ?? 0,
+        newSelections: ds.get(key)?.n ?? 0,
+      });
+    }
+
+    const rows = affiliates.map((a) => {
+      const id = a.id as string;
+      return {
+        id,
+        name: a.name,
+        code: a.code,
+        commissionPercent: a.commissionPercent,
+        active: a.active,
+        usersTotal: sAll.get(id)?.n ?? 0,
+        usersInRange: sRange.get(id)?.n ?? 0,
+        paymentsInRange: cRange.get(id)?.payments ?? 0,
+        paidInRangePaise: cRange.get(id)?.paid ?? 0,
+        commissionInRangePaise: cRange.get(id)?.commission ?? 0,
+        commissionTotalPaise: cAll.get(id)?.commission ?? 0,
+      };
+    });
+    const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((t, r) => t + f(r), 0);
+    return {
+      days: range,
+      totals: {
+        affiliates: rows.length,
+        activeAffiliates: rows.filter((r) => r.active).length,
+        users: sum((r) => r.usersTotal),
+        newUsersInRange: sum((r) => r.usersInRange),
+        paidInRangePaise: sum((r) => r.paidInRangePaise),
+        commissionInRangePaise: sum((r) => r.commissionInRangePaise),
+        commissionTotalPaise: sum((r) => r.commissionTotalPaise),
+      },
+      daily: series,
+      affiliates: rows,
+    };
+  }
+
   async commissionsFor(affiliateId: string, limit = 50) {
     const items = await this.commissionModel.find({ affiliateId }).sort({ createdAt: -1 }).limit(limit).exec();
     return items.map((c) => ({

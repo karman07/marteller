@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { Request } from 'express';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AdminGuard } from '../admin/admin.guard';
@@ -26,6 +26,12 @@ export class AffiliatesController {
   @Get('admin/dashboard')
   dashboard() {
     return this.affiliates.dashboard();
+  }
+
+  @UseGuards(AdminGuard)
+  @Get('admin/analytics')
+  analytics(@Query('days') days?: string) {
+    return this.affiliates.analytics(Number(days) || 30);
   }
 
   @UseGuards(AdminGuard)
