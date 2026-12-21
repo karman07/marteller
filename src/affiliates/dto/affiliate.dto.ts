@@ -1,12 +1,13 @@
-import { ArrayMaxSize, IsArray, IsBoolean, IsNumber, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 
 export class CreateAffiliateDto {
   @IsString()
   @MinLength(2)
   name: string;
 
+  // Used in the link (?ref=CODE), so keep it URL-safe.
   @IsString()
-  @MinLength(2)
+  @Matches(/^[A-Za-z0-9_-]{2,32}$/, { message: 'Code may contain letters, numbers, - and _ (2-32 chars)' })
   code: string;
 
   @IsNumber()
@@ -32,9 +33,19 @@ export class UpdateAffiliateDto {
   active?: boolean;
 }
 
-export class SetSelectionDto {
-  @IsArray()
-  @ArrayMaxSize(50)
-  @IsString({ each: true })
-  affiliateIds: string[];
+export class ClickDto {
+  @IsString()
+  @MaxLength(40)
+  code: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  visitorId?: string;
+}
+
+export class AttributeDto {
+  @IsString()
+  @MaxLength(40)
+  code: string;
 }

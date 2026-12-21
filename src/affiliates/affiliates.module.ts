@@ -4,7 +4,8 @@ import { AuthModule } from '../auth/auth.module';
 import { UsersModule } from '../users/users.module';
 import { AdminGuard } from '../admin/admin.guard';
 import { Affiliate, AffiliateSchema } from './schemas/affiliate.schema';
-import { AffiliateSelection, AffiliateSelectionSchema } from './schemas/affiliate-selection.schema';
+import { AffiliateReferral, AffiliateReferralSchema } from './schemas/affiliate-referral.schema';
+import { AffiliateClick, AffiliateClickSchema } from './schemas/affiliate-click.schema';
 import { AffiliateCommission, AffiliateCommissionSchema } from './schemas/affiliate-commission.schema';
 import { AffiliatesService } from './affiliates.service';
 import { AffiliatesController } from './affiliates.controller';
@@ -15,7 +16,8 @@ import { AffiliatesController } from './affiliates.controller';
     UsersModule,
     MongooseModule.forFeature([
       { name: Affiliate.name, schema: AffiliateSchema },
-      { name: AffiliateSelection.name, schema: AffiliateSelectionSchema },
+      { name: AffiliateReferral.name, schema: AffiliateReferralSchema },
+      { name: AffiliateClick.name, schema: AffiliateClickSchema },
       { name: AffiliateCommission.name, schema: AffiliateCommissionSchema },
     ]),
   ],
