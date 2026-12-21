@@ -4,10 +4,14 @@ export type AffiliateAnalyticsRow = {
   id: string;
   name: string;
   code: string;
+  link: string;
   commissionPercent: number;
   active: boolean;
-  usersTotal: number;
-  usersInRange: number;
+  clicksInRange: number;
+  visitorsInRange: number;
+  clicksTotal: number;
+  signupsInRange: number;
+  signupsTotal: number;
   paymentsInRange: number;
   paidInRangePaise: number;
   commissionInRangePaise: number;
@@ -19,13 +23,14 @@ export type AffiliateAnalytics = {
   totals: {
     affiliates: number;
     activeAffiliates: number;
-    users: number;
-    newUsersInRange: number;
+    clicksInRange: number;
+    signupsInRange: number;
+    signupsTotal: number;
     paidInRangePaise: number;
     commissionInRangePaise: number;
     commissionTotalPaise: number;
   };
-  daily: { day: string; paidPaise: number; commissionPaise: number; newSelections: number }[];
+  daily: { day: string; clicks: number; signups: number; commissionPaise: number }[];
   affiliates: AffiliateAnalyticsRow[];
 };
 

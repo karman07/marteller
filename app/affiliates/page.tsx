@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { IndianRupee, Percent, Plus, Handshake, Users } from "lucide-react";
+import { Copy, Handshake, MousePointerClick, Percent, Plus, Users } from "lucide-react";
 import { StatTile } from "@/components/dashboard/StatTile";
 import { GraphRangeSelect } from "@/components/dashboard/GraphRangeSelect";
 import { AffiliateTrendChart } from "@/components/dashboard/AffiliateTrendChart";
@@ -25,6 +25,14 @@ export default function AffiliatesPage() {
   const [form, setForm] = useState({ name: "", code: "", commissionPercent: "10" });
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ id: string; value: string } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+
+  function copyLink(id: string, link: string) {
+    navigator.clipboard.writeText(link).then(() => {
+      setCopied(id);
+      setTimeout(() => setCopied((c) => (c === id ? null : c)), 1500);
+    });
+  }
 
   const load = useCallback(() => {
     fetchAffiliateAnalytics(days).then(setData).catch(() => {});
@@ -70,7 +78,7 @@ export default function AffiliatesPage() {
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-ink">Affiliates</h1>
           <p className="mt-1 text-sm text-ink-soft">
-            Create affiliates for users to choose from, and track the commission each one earns.
+            Create an affiliate, share their link, and track clicks, signups and the commission they earn.
           </p>
         </div>
         <GraphRangeSelect value={days} onChange={setDays} />
@@ -83,8 +91,8 @@ export default function AffiliatesPage() {
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatTile label={`Active affiliates (of ${t.affiliates})`} value={String(t.activeAffiliates)} icon={Handshake} />
-              <StatTile label={`Users linked (+${t.newUsersInRange} in period)`} value={String(t.users)} icon={Users} />
-              <StatTile label="Paid by linked users (period)" value={formatINR(t.paidInRangePaise)} icon={IndianRupee} />
+              <StatTile label="Link clicks (period)" value={String(t.clicksInRange)} icon={MousePointerClick} />
+              <StatTile label={`Signups via links (period) · all-time ${t.signupsTotal}`} value={String(t.signupsInRange)} icon={Users} />
               <StatTile label={`Commission (period) · all-time ${formatINR(t.commissionTotalPaise)}`} value={formatINR(t.commissionInRangePaise)} icon={Percent} />
             </div>
 
@@ -96,7 +104,7 @@ export default function AffiliatesPage() {
               <table className="w-full text-sm">
                 <thead className="bg-surface-2 text-left text-ink-soft">
                   <tr>
-                    {["Affiliate", "Code", "Rate", "Users (period)", "Payments", "Paid", "Commission", "All-time", ""].map((h) => (
+                    {["Affiliate", "Link", "Rate", "Clicks", "Signups", "Payments", "Paid", "Commission", "All-time", ""].map((h) => (
                       <th key={h} className="px-4 py-3 font-medium">{h}</th>
                     ))}
                   </tr>
@@ -106,9 +114,13 @@ export default function AffiliatesPage() {
                     <Fragment key={a.id}>
                       <tr className="cursor-pointer border-t border-line" onClick={() => toggleOpen(a.id)}>
                         <td className="px-4 py-3 font-medium text-ink">
-                          {a.name} {!a.active && <span className="text-xs text-ink-muted">(hidden from users)</span>}
+                          {a.name} {!a.active && <span className="text-xs text-ink-muted">(link disabled)</span>}
                         </td>
-                        <td className="px-4 py-3">{a.code}</td>
+                        <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                          <button className="flex items-center gap-1.5 text-xs text-accent" onClick={() => copyLink(a.id, a.link)} title={a.link}>
+                            <Copy size={12} /> {copied === a.id ? "Copied!" : a.code}
+                          </button>
+                        </td>
                         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                           {editing?.id === a.id ? (
                             <span className="flex items-center gap-1">
@@ -122,7 +134,8 @@ export default function AffiliatesPage() {
                             </button>
                           )}
                         </td>
-                        <td className="px-4 py-3">{a.usersTotal} <span className="text-ink-muted">(+{a.usersInRange})</span></td>
+                        <td className="px-4 py-3">{a.clicksInRange} <span className="text-ink-muted">({a.visitorsInRange} unique)</span></td>
+                        <td className="px-4 py-3">{a.signupsInRange} <span className="text-ink-muted">/ {a.signupsTotal}</span></td>
                         <td className="px-4 py-3">{a.paymentsInRange}</td>
                         <td className="px-4 py-3">{formatINR(a.paidInRangePaise)}</td>
                         <td className="px-4 py-3 font-semibold text-ink">{formatINR(a.commissionInRangePaise)}</td>
@@ -136,7 +149,7 @@ export default function AffiliatesPage() {
                       </tr>
                       {openId === a.id && (
                         <tr className="border-t border-line bg-surface-2">
-                          <td colSpan={9} className="px-4 py-3">
+                          <td colSpan={10} className="px-4 py-3">
                             {entries.length === 0 ? (
                               <span className="text-ink-soft">No commissions yet.</span>
                             ) : (
@@ -155,7 +168,7 @@ export default function AffiliatesPage() {
                     </Fragment>
                   ))}
                   {data.affiliates.length === 0 && (
-                    <tr><td colSpan={9} className="px-4 py-10 text-center text-ink-muted">No affiliates yet — add the first one below.</td></tr>
+                    <tr><td colSpan={10} className="px-4 py-10 text-center text-ink-muted">No affiliates yet — add the first one below.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -167,7 +180,7 @@ export default function AffiliatesPage() {
           <h2 className="text-sm font-semibold text-ink">Add affiliate</h2>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             <input className={input} placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            <input className={input} placeholder="Code (unique)" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
+            <input className={input} placeholder="Code for link, e.g. RAHUL10" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
             <input className={`${input} w-24`} placeholder="% rate" value={form.commissionPercent}
               onChange={(e) => setForm({ ...form, commissionPercent: e.target.value })} />
             <button onClick={add} disabled={!form.name.trim() || !form.code.trim()}
